@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafael | Private Brokerage - Sudoeste Brasília</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #C5A059;
+            --gold-light: #E8D4A8;
+            --gold-dark: #9A7B3F;
+            --dark: #0a0a0a;
+            --dark-secondary: #111111;
+            --bg-card: #141414;
+            --white: #ffffff;
+            --gray: #888888;
+            --gray-light: #cccccc;
+            --font-title: 'Cinzel', serif;
+            --font-main: 'Montserrat', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --shadow-gold: 0 10px 40px rgba(197, 160, 89, 0.15);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            font-family: var(--font-main);
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Cursor Customizado */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+        
+        .cursor.hover {
+            width: 50px;
+            height: 50px;
+            background: rgba(197, 160, 89, 0.1);
+            border-color: transparent;
+        }
+
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: 
+                radial-gradient(ellipse at center top, rgba(197, 160, 89, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content { position: relative; z-index: 2; padding: 20px; }
+
+        .header-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease forwards;
+        }
+
+        header h1 {
+            font-family: var(--font-title);
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-weight: 400;
+            color: var(--white);
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            animation: fadeInUp 1s ease forwards 0.3s;
+            opacity: 0;
+        }
+
+        header h1 span {
+            color: var(--gold);
+            display: block;
+            font-size: 0.4em;
+            letter-spacing: 8px;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            letter-spacing: 6px;
+            color: var(--gray);
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease forwards 0.5s;
+            opacity: 0;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 1s ease forwards 1s;
+            opacity: 0;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; height: 60px; }
+            50% { opacity: 1; height: 80px; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .section-header {
+            text-align: center;
+            padding: 100px 20px 60px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-title);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--white);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-header .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 25px auto 0;
+        }
+
+        .portfolio { padding: 0 20px 100px; max-width: 1400px; margin: 0 auto; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 50px; }
+
+        /* Estilo do Card Final */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .slider-container img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slider-container img.active { opacity: 1; }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+        }
+
+        .slider-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background: var(--gold);
+            transform: scale(1.5);
+        }
+
+        .card-content { padding: 40px; }
+
+        .card-tag {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding: 4px 12px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .card-title {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .card-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            min-height: 50px;
+        }
+
+        .card-buttons { display: flex; gap: 15px; }
+
+        .btn {
+            flex: 1;
+            padding: 18px;
+            text-decoration: none;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary { background: var(--gold); color: var(--dark); }
+        .btn-primary:hover { background: var(--white); }
+
+        .btn-secondary { border: 1px solid var(--gold); color: var(--gold); }
+        .btn-secondary:hover { background: var(--gold); color: var(--dark); }
+
+        footer {
+            text-align: center;
+            padding: 100px 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: var(--dark-secondary);
+        }
+
+        .footer-logo {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--gold);
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .cursor { display: none; }
+            * { cursor: auto !important; }
+            header h1 { letter-spacing: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor"></div>
+
+<header>
+    <div class="header-content">
+        <div class="header-badge">Exclusive Brokerage</div>
+        <h1>Rafael<span>Private Brokerage</span></h1>
+        <p>Sudoeste Brasília • Alto Padrão</p>
+    </div>
+    <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+    </div>
+</header>
+
+<section class="section-header">
+    <h2>Portfólio de Investimentos</h2>
+    <div class="divider"></div>
+</section>
+
+<section class="portfolio">
+    <div class="grid">
+
+        <div class="card">
+            <div class="slider-container">
+                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" class="active">
+                <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80">
+                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80">
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">Até 5 Suítes</span>
+                <h3 class="card-title">Residencial Diamante</h3>
+                <p class="card-description">O ápice do luxo Emplavi no Sudoeste. Exclusividade em cada detalhe.</p>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Acessar Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">Atendimento VIP</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="slider-container">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" class="active">
+                <img src="https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?w=800&q=80">
+                <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80">
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">4 Suítes</span>
+                <h3 class="card-title">Residencial Esmeralda</h3>
+                <p class="card-description">Amplitude e sofisticação para quem não abre mão de viver bem.</p>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Acessar Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">Atendimento VIP</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="slider-container">
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80" class="active">
+                <img src="https://images.unsplash.com/photo-1512918766775-d56aacc59654?w=800&q=80">
+                <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=800&q=80">
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">4 Suítes</span>
+                <h3 class="card-title">Residencial Rubi</h3>
+                <p class="card-description">O brilho do Sudoeste em um projeto de arquitetura atemporal.</p>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Acessar Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">Atendimento VIP</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="slider-container">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" class="active">
+                <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80">
+                <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80">
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">3 Suítes</span>
+                <h3 class="card-title">Residencial Topázio</h3>
+                <p class="card-description">Equilíbrio perfeito entre modernidade e localização privilegiada.</p>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Acessar Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">Atendimento VIP</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="slider-container">
+                <img src="https://images.unsplash.com/photo-1499916078039-922301b0eb9b?w=800&q=80" class="active">
+                <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=800&q=80">
+                <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&q=80">
+                <div class="slider-nav">
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </div>
+            <div class="card-content">
+                <span class="card-tag">2 Quartos</span>
+                <h3 class="card-title">Residencial Ametista</h3>
+                <p class="card-description">Inteligência e praticidade no melhor bairro planejado de Brasília.</p>
+                <div class="card-buttons">
+                    <a href="https://lead-capture-56.preview.emergentagent.com/" class="btn btn-primary">Acessar Dossiê</a>
+                    <a href="https://wa.me/5561985309658" class="btn btn-secondary">Atendimento VIP</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="footer-logo">RAFAEL</div>
+    <div class="footer-text">Private Brokerage Sudoeste • 2026</div>
+    <div class="footer-contact">Consultoria Exclusiva: <a href="https://wa.me/5561985309658">+55 61 98530-9658</a></div>
+</footer>
+
+<script>
+    // Cursor Interativo
+    const cursor = document.querySelector('.cursor');
+    document.addEventListener('mousemove', e => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('a, .card').forEach(item => {
+        item.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+        item.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    // Slider Automático
+    document.querySelectorAll('.card').forEach(card => {
+        const images = card.querySelectorAll('.slider-container img');
+        const dots = card.querySelectorAll('.slider-dot');
+        let current = 0;
+
+        setInterval(() => {
+            images[current].classList.remove('active');
+            dots[current].classList.remove('active');
+            current = (current + 1) % images.length;
+            images[current].classList.add('active');
+            dots[current].classList.add('active');
+        }, 4000);
+    });
+</script>
+
+</body>
+</html>
